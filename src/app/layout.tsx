@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Outfit, Ovo } from "next/font/google";
+import { Geist, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -8,24 +7,22 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-});
-
-const outfit = Outfit({
-  subsets: ["latin"], 
   weight: ["400", "500", "600", "700"],
 });
 
-const ovo = Ovo({
-  subsets: ["latin"], 
-  weight: ["400"]
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Alvin Cabe - Portfolio",
-  description: "Alvin Cabe's Portfolio",
+  title: "Alvin Cabe — Portfolio",
+  description:
+    "Alvin Cabe — CS @ University of Florida. Backend, system design, and building tools that make people's lives easier.",
 };
 
 export default function RootLayout({
@@ -36,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased leading-8 overflow-x-hidden`}
+        className={`${geistSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased overflow-x-hidden bg-bg text-ink dot-grid`}
       >
         {children}
       </body>

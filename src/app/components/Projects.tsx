@@ -1,56 +1,99 @@
 import React from 'react'
-import { assets, workData } from '../assets/assets'
 import Image from 'next/image'
-import { FaYoutube } from 'react-icons/fa'
 import Link from 'next/link'
+import { FaGithub, FaYoutube } from 'react-icons/fa'
+import { FiArrowUpRight } from 'react-icons/fi'
+import { workData } from '../assets/assets'
+import SectionHeading from './SectionHeading'
+import Reveal from './Reveal'
 
 const Projects = () => {
-    return (
-        <section className='w-full px-[12%] py-20 scroll-mt-20'>
-            <h4 className='text-center mb-2 text-lg'>My portfolio</h4>
-            <h2 className='text-center text-5xl'>My latest work</h2>
-            <p id='projects' className='text-center max-w-2xl mx-auto mt-5 mb-12'>
-                Here's my web development portfolio! These are some of my most interesting projects!
-            </p>
+  return (
+    <section id='projects' className='w-full px-6 sm:px-[10%] py-24 scroll-mt-20'>
+      <div className='max-w-6xl mx-auto'>
+        <SectionHeading
+          index='03'
+          slug='things_i_built'
+          title='Projects'
+          blurb="things i made somehow"
+        />
 
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10'>
-                {workData.map((project, index) => (
-                    <div
-                        key={index}
-                        className='aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group overflow-hidden'
-                        style={{
-                            backgroundImage: `url(${typeof project.bgImage === 'string' ? project.bgImage : project.bgImage.src})`
-                        }}
-                    >
-                        <div className='bg-white/90 backdrop-blur w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7'>
-                            <div>
-                                <h3 className='font-semibold'>{project.title}</h3>
-                                <p className='text-sm text-gray-600'>{project.description}</p>
-                            </div>
-                            <div className='flex items-center gap-3 shrink-0'>
-                                {project.githubLink && (
-                                    <a href={project.githubLink} target='_blank' rel='noopener noreferrer' aria-label='GitHub repository' className='shrink-0'>
-                                        <Image src={assets.send_icon} alt='GitHub link' className='w-5 h-5 shrink-0'/>
-                                    </a>
-                                )}
-                                {project.demoLink && (
-                                    <a href={project.demoLink} target='_blank' rel='noopener noreferrer' aria-label='YouTube demo' className='shrink-0'>
-                                        <FaYoutube className='text-lg text-red-600 w-5 h-5 shrink-0'/>
-                                    </a>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            {/* work in progress*/}
-            {/* <div className='flex justify-center mt-12'>
-              <Link href='/projects' className='px-8 py-3 bg-[#A3B18A] text-white rounded-full font-medium hover:bg-[#8b9d6f] transition duration-300 hover:scale-105 transform'>
-                See all projects →
-              </Link>
-            </div> */}
-        </section>
-    )
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+          {workData.map((project, i) => (
+            <Reveal key={project.title} delay={i * 120}>
+              <article className='group h-full flex flex-col rounded-xl border border-line bg-card overflow-hidden hover:border-sage/60 hover:-translate-y-1.5 transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,0,0,0.45)]'>
+                {/* thumbnail */}
+                <div className='relative h-44 overflow-hidden border-b border-line'>
+                  <Image
+                    src={project.bgImage}
+                    alt={project.title}
+                    className='w-full h-full object-cover saturate-[0.85] group-hover:saturate-100 group-hover:scale-105 transition-all duration-500'
+                  />
+                  <div className='absolute inset-0 bg-gradient-to-t from-card/80 to-transparent' />
+                </div>
+
+                {/* body */}
+                <div className='flex flex-col flex-1 p-5'>
+                  <p className='font-mono text-xs text-faint mb-1'>proj_{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className='font-display text-xl font-semibold text-ink group-hover:text-sage-bright transition-colors duration-300'>
+                    {project.title}
+                  </h3>
+                  <p className='text-sm text-muted mt-2 leading-relaxed flex-1'>{project.description}</p>
+
+                  {/* stack tags */}
+                  <div className='flex flex-wrap gap-1.5 mt-4'>
+                    {project.stack.split(',').map((tech) => (
+                      <span
+                        key={tech}
+                        className='font-mono text-[11px] px-2 py-1 rounded-md border border-line text-muted group-hover:border-sage/40 transition-colors duration-300'
+                      >
+                        {tech.trim()}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* links */}
+                  <div className='flex items-center gap-4 mt-5 pt-4 border-t border-line'>
+                    {project.githubLink && (
+                      <a
+                        href={project.githubLink}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='flex items-center gap-1.5 font-mono text-xs text-muted hover:text-sage transition-colors'
+                      >
+                        <FaGithub /> source
+                      </a>
+                    )}
+                    {project.demoLink && project.demoLink.startsWith('http') && (
+                      <a
+                        href={project.demoLink}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='flex items-center gap-1.5 font-mono text-xs text-muted hover:text-sage transition-colors'
+                      >
+                        {project.demoLink.includes('youtube') ? <FaYoutube /> : <FiArrowUpRight />} demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={200}>
+          <div className='flex justify-center mt-12'>
+            <Link
+              href='/projects'
+              className='group font-mono text-sm text-muted hover:text-sage border border-line hover:border-sage/60 rounded-lg px-6 py-3 transition-all duration-300'
+            >
+              ls ./all-projects <span className='inline-block group-hover:translate-x-1 transition-transform duration-300'>→</span>
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
 }
 
 export default Projects

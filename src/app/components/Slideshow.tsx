@@ -1,9 +1,11 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
-import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa'
+import { FaChevronLeft, FaChevronRight, FaTimes, FaPause, FaPlay } from 'react-icons/fa'
 import { slideshowImages } from '../lib/slideshow-images'
+import SectionHeading from './SectionHeading'
+import Reveal from './Reveal'
 
 const Slideshow = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -19,57 +21,170 @@ const Slideshow = () => {
     }, 4000)
 
     return () => clearInterval(interval)
-  }, [isAutoPlaying, isModalOpen, slideshowImages.length])
+  }, [isAutoPlaying, isModalOpen])
 
-  const goToPrevious = () => {
+  const goToPrevious = useCallback(() => {
     setIsAutoPlaying(false)
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? slideshowImages.length - 1 : prevIndex - 1
     )
-  }
+  }, [])
 
-  const goToNext = () => {
+  const goToNext = useCallback(() => {
     setIsAutoPlaying(false)
     setCurrentIndex((prevIndex) => (prevIndex + 1) % slideshowImages.length)
-  }
+  }, [])
+
+  // keyboard nav while the modal is open
+  useEffect(() => {
+    if (!isModalOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false)
+      if (e.key === 'ArrowLeft') goToPrevious()
+      if (e.key === 'ArrowRight') goToNext()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isModalOpen, goToPrevious, goToNext])
 
   const goToSlide = (index: number) => {
     setIsAutoPlaying(false)
     setCurrentIndex(index)
   }
 
-  if (slideshowImages.length === 0) {
-    return (
-      <section id='slideshow' className='w-full px-[12%] py-20 scroll-mt-20'>
-        <h4 className='text-center mb-2 text-lg'>Gallery</h4>
-        <h2 className='text-center text-5xl mb-4'>Moments & Memories</h2>
-        <p className='text-center max-w-2xl mx-auto mt-5 mb-12 text-gray-600'>
-          A collection of experiences, events, and moments that shaped my journey
-        </p>
-        <p className='text-center text-gray-500'>Add images to <code className='bg-gray-100 px-2 py-1 rounded'>src/app/assets/slideshow</code> to see them here.</p>
-      </section>
-    )
-  }
+  if (slideshowImages.length === 0) return null
 
   return (
-    <section id='slideshow' className='w-full px-[12%] py-20 scroll-mt-20'>
-      <h4 className='text-center mb-2 text-lg'>Gallery</h4>
-      <h2 className='text-center text-5xl mb-4'>Moments & Memories</h2>
-      <p className='text-center max-w-2xl mx-auto mt-5 mb-12 text-gray-600'>
-        A collection of experiences, events, and moments that shaped my journey
-      </p>
+    <section id='gallery' className='w-full px-6 sm:px-[10%] py-24 scroll-mt-20'>
+      <div className='max-w-6xl mx-auto'>
+        <SectionHeading
+          index='02'
+          slug='life_outside_the_editor'
+          title='Gallery'
+          blurb='proof that i go outside'
+        />
 
-      <div className='max-w-5xl mx-auto'>
-        {/* Main Slideshow  */}
-        <div className='relative aspect-video rounded-2xl overflow-hidden shadow-2xl group cursor-pointer' onClick={() => setIsModalOpen(true)}>
-          {/* Current Image */} 
-          <div className='relative w-full h-full bg-black'>
+        <Reveal>
+          <div className='max-w-4xl mx-auto rounded-xl border border-line bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden'>
+            {/* window chrome */}
+            <div className='flex items-center justify-between px-4 py-3 border-b border-line bg-card'>
+              <div className='flex items-center gap-2'>
+                <span className='w-3 h-3 rounded-full bg-[#e06c60]' />
+                <span className='w-3 h-3 rounded-full bg-[#e8c4a0]' />
+                <span className='w-3 h-3 rounded-full bg-sage' />
+                <span className='ml-3 font-mono text-xs text-muted'>~/gallery/moments</span>
+              </div>
+              <span className='font-mono text-xs text-faint'>
+                img_{String(currentIndex + 1).padStart(2, '0')} / {String(slideshowImages.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            {/* main viewer */}
+            <div
+              className='relative aspect-video group cursor-zoom-in bg-bg'
+              onClick={() => setIsModalOpen(true)}
+            >
+              <Image
+                src={slideshowImages[currentIndex].src}
+                alt={slideshowImages[currentIndex].caption || `Gallery image ${currentIndex + 1}`}
+                fill
+                className='object-contain'
+                priority
+              />
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  goToPrevious()
+                }}
+                className='absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-lg bg-bg/70 border border-line text-muted hover:text-sage hover:border-sage/60 opacity-0 group-hover:opacity-100 transition-all duration-300'
+                aria-label='Previous image'
+              >
+                <FaChevronLeft />
+              </button>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  goToNext()
+                }}
+                className='absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-lg bg-bg/70 border border-line text-muted hover:text-sage hover:border-sage/60 opacity-0 group-hover:opacity-100 transition-all duration-300'
+                aria-label='Next image'
+              >
+                <FaChevronRight />
+              </button>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setIsAutoPlaying(!isAutoPlaying)
+                }}
+                className='absolute bottom-3 right-3 flex items-center gap-2 font-mono text-xs px-3 py-2 rounded-lg bg-bg/70 border border-line text-muted hover:text-sage hover:border-sage/60 transition-all duration-300'
+                aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
+              >
+                {isAutoPlaying ? <FaPause /> : <FaPlay />}
+                {isAutoPlaying ? 'pause' : 'play'}
+              </button>
+            </div>
+
+            {/* filmstrip + progress */}
+            <div className='p-4 border-t border-line bg-card'>
+              {slideshowImages[currentIndex].caption && (
+                <p className='font-mono text-xs text-muted mb-3'>
+                  {slideshowImages[currentIndex].caption}
+                </p>
+              )}
+              <div className='flex gap-2 overflow-x-auto pb-1'>
+                {slideshowImages.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToSlide(index)}
+                    className={`relative shrink-0 w-20 aspect-video rounded-md overflow-hidden bg-bg transition-all duration-300 ${
+                      index === currentIndex
+                        ? 'ring-2 ring-sage'
+                        : 'opacity-45 hover:opacity-100'
+                    }`}
+                    aria-label={image.caption || `Go to image ${index + 1}`}
+                    title={image.caption}
+                  >
+                    <Image src={image.src} alt='' fill className='object-cover' />
+                  </button>
+                ))}
+              </div>
+              <div className='mt-3 h-1 rounded-full bg-line overflow-hidden'>
+                <div
+                  className='h-full bg-sage transition-all duration-300'
+                  style={{ width: `${((currentIndex + 1) / slideshowImages.length) * 100}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      {/* fullscreen modal */}
+      {isModalOpen && (
+        <div
+          className='fixed inset-0 z-100 bg-bg/95 backdrop-blur-sm flex items-center justify-center p-4'
+          onClick={() => setIsModalOpen(false)}
+        >
+          <button
+            onClick={() => setIsModalOpen(false)}
+            className='absolute top-5 right-5 z-50 p-3 rounded-lg border border-line bg-card text-muted hover:text-sage hover:border-sage/60 transition-all duration-300'
+            aria-label='Close fullscreen view'
+          >
+            <FaTimes className='text-xl' />
+          </button>
+
+          <div
+            className='relative w-full h-full max-w-6xl max-h-[85vh]'
+            onClick={(e) => e.stopPropagation()}
+          >
             <Image
-              src={slideshowImages[currentIndex]}
-              alt={`Slide ${currentIndex + 1}`}
+              src={slideshowImages[currentIndex].src}
+              alt={slideshowImages[currentIndex].caption || `Gallery image ${currentIndex + 1} — full view`}
               fill
               className='object-contain'
-              priority
             />
           </div>
 
@@ -78,8 +193,8 @@ const Slideshow = () => {
               e.stopPropagation()
               goToPrevious()
             }}
-            className='absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full opacity-0 group-hover:opacity-100 transition duration-300 hover:scale-110'
-            aria-label='Previous slide'
+            className='absolute left-5 top-1/2 -translate-y-1/2 p-4 rounded-lg border border-line bg-card text-muted hover:text-sage hover:border-sage/60 transition-all duration-300'
+            aria-label='Previous image'
           >
             <FaChevronLeft className='text-xl' />
           </button>
@@ -89,120 +204,28 @@ const Slideshow = () => {
               e.stopPropagation()
               goToNext()
             }}
-            className='absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full opacity-0 group-hover:opacity-100 transition duration-300 hover:scale-110'
-            aria-label='Next slide'
+            className='absolute right-5 top-1/2 -translate-y-1/2 p-4 rounded-lg border border-line bg-card text-muted hover:text-sage hover:border-sage/60 transition-all duration-300'
+            aria-label='Next image'
           >
             <FaChevronRight className='text-xl' />
           </button>
 
-          {/* Slide Counter */}
-          <div 
+          {slideshowImages[currentIndex].caption && (
+            <p
+              className='absolute bottom-20 left-1/2 -translate-x-1/2 max-w-xl text-center font-mono text-sm text-ink px-4 py-2 rounded-lg border border-line bg-card'
+              onClick={(e) => e.stopPropagation()}
+            >
+              {slideshowImages[currentIndex].caption}
+            </p>
+          )}
+
+          <p
+            className='absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-sm text-muted px-4 py-2 rounded-lg border border-line bg-card'
             onClick={(e) => e.stopPropagation()}
-            className='absolute bottom-4 left-4 bg-black/60 text-white px-4 py-2 rounded-full text-sm font-medium'
           >
-            {currentIndex + 1} / {slideshowImages.length}
-          </div>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              setIsAutoPlaying(!isAutoPlaying)
-            }}
-            className='absolute bottom-4 right-4 bg-black/60 hover:bg-black/80 text-white px-4 py-2 rounded-full text-sm font-medium transition'
-          >
-            {isAutoPlaying ? 'Pause' : 'Play'}
-          </button>
-        </div>
-
-        {/* Thumbnail Navigation */}
-        <div className='grid grid-cols-4 md:grid-cols-8 gap-2 mt-6'>
-          {slideshowImages.map((image, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`relative aspect-video rounded-lg overflow-hidden transition duration-300 bg-gray-900 ${
-                index === currentIndex
-                  ? 'ring-4 ring-[#A3B18A] scale-105'
-                  : 'opacity-60 hover:opacity-100'
-              }`}
-            >
-              <Image
-                src={image}
-                alt={`Thumbnail ${index + 1}`}
-                fill
-                className='object-contain'
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* Progress Bar */}
-        <div className='mt-6 bg-gray-200 rounded-full h-2 overflow-hidden'>
-          <div
-            className='bg-[#A3B18A] h-full transition-all duration-300'
-            style={{
-              width: `${((currentIndex + 1) / slideshowImages.length) * 100}%`,
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Modal */}
-      {isModalOpen && (
-        <div 
-          className='fixed inset-0 z-100 bg-black/90 flex items-center justify-center p-4'
-          onClick={() => setIsModalOpen(false)}
-        >
-          <div className='relative max-w-7xl max-h-[90vh] w-full h-full' onClick={(e) => e.stopPropagation()}>
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                setIsModalOpen(false)
-              }}
-              className='absolute top-4 right-4 z-50 text-white bg-black/50 hover:bg-black/70 p-3 rounded-full transition cursor-pointer'
-              aria-label='Close modal'
-            >
-              <FaTimes className='text-2xl' />
-            </button>
-
-            <div className='relative w-full h-full max-w-7xl max-h-[90vh] mx-auto'>
-              <Image
-                src={slideshowImages[currentIndex]}
-                alt={`Slide ${currentIndex + 1} - Full view`}
-                fill
-                className='object-contain'
-                onClick={(e) => e.stopPropagation()}
-              />
-            </div>
-
-            {/* Modal Navigation */}
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                goToPrevious()
-              }}
-              className='absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-4 rounded-full transition hover:scale-110'
-              aria-label='Previous slide'
-            >
-              <FaChevronLeft className='text-2xl' />
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                goToNext()
-              }}
-              className='absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-4 rounded-full transition hover:scale-110'
-              aria-label='Next slide'
-            >
-              <FaChevronRight className='text-2xl' />
-            </button>
-
-            {/* Modal Slide Counter */}
-            <div className='absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 text-white px-6 py-3 rounded-full text-lg font-medium' onClick={(e) => e.stopPropagation()}>
-              {currentIndex + 1} / {slideshowImages.length}
-            </div>
-          </div>
+            img_{String(currentIndex + 1).padStart(2, '0')} / {String(slideshowImages.length).padStart(2, '0')}
+            <span className='text-faint ml-3 hidden sm:inline'>← → esc</span>
+          </p>
         </div>
       )}
     </section>

@@ -1,3 +1,4 @@
+import type { StaticImageData } from 'next/image';
 import code_icon from './code-icon.png';
 import edu_icon from './edu-icon.png';
 import project_icon from './project-icon.png';
@@ -56,23 +57,22 @@ export const assets = {
 
 export const workData = [
     {
-        title: 'TLDR',
-        description: 'Extrapolates the TL;DR of your syllabi!',
+        title: 'TL;DR: Course Manager',
+        description: 'AI syllabus parser (98% accuracy) that automates dashboards & .ics calendar exports — scaled to 200+ courses with a context-aware chatbot and review board.',
         bgImage: assets.tldr_image,
         bio: "",
-        stack: 'Next.js, Supabase, React, Python, GeminiAPI',
+        stack: 'Next.js, React, Supabase, Python, TypeScript, GeminiAPI',
         githubLink: "https://github.com/PaoloAJ/SwampHacks-26",
         demoLink: "https://devpost.com/software/tldr-y4v2ha",
-        dates: "Jan 2026",
     },
     {
-        title: 'TaskMate',
-        description: 'Accountability App for Students',
+        title: 'Taskmate',
+        description: 'Secure, real-time social productivity platform for college students with .edu verification, DynamoDB/S3 architecture, and an AWS Amplify admin dashboard with RBAC.',
         bgImage: assets.taskmate_image,
         bio: "",
-        stack: 'Next.js, DynamoDB, S3 React, GraphQL',
+        stack: 'Next.js, AWS, JavaScript, React',
         githubLink: "https://github.com/PaoloAJ/TaskMate",
-        demoLink: "Sep 2025 - Dec 2025",
+        demoLink: "",
     },
     {
         title: 'MovieMatcher',
@@ -82,82 +82,130 @@ export const workData = [
         stack: 'Flask, C++, Python',
         githubLink: "https://github.com/Alrwx/Project-3---Movie-Matcher",
         demoLink: "https://www.youtube.com/watch?v=fMej5pbPSQ",
-        dates: "June 2025 - Aug 2025",
-        
     }
 ];
 
-export const ExperienceData = [
+export interface ExperienceItem {
+  title: string;
+  role: string;
+  type: string;
+  date: string;
+  description: string;
+  highlights: string[];
+  linkedIn?: string;
+  /** optional company/org logo — falls back to no image if unset */
+  image?: StaticImageData;
+}
+
+export const ExperienceData: ExperienceItem[] = [
   {
-    title: "PrepifyAI",
-    role: "Software Engineering Intern",
-    type: "Co-op",
-    date: "Oct – Dec 2025",
-    description: "Engineered an adaptive learning interface featuring a state-driven frontend and a progressive architecture that leverages n8n pipelines and MongoDB to automate AI-generated assessments.",
+    title: "IBM",
+    role: "Forward Deployed Engineering Intern",
+    type: "Internship",
+    date: "May 2026 - August 2026",
+    description: "Engineered a RAG system for Watson Assistant for Z so clients and Forward Deployed Engineers can naturally query complex Z mainframe infrastructure requirements. Architected and deployed a distributed pipeline on OpenShift integrating OpenSearch — document chunking, retrieval ranking, and prompt orchestration — to sharpen the precision of LLM-generated responses, and is building a self-hosted Jenkins CI/CD pipeline on AWS to speed up delivery for the wider engineering team.",
     highlights: [
-      "adaptive learning interface",
-      "state-driven frontend",
-      "progressive architecture",
-      "n8n pipelines",
-      "MongoDB",
-      "AI-generated assessments"
+      "RAG system",
+      "Watson Assistant for Z",
+      "OpenShift",
+      "OpenSearch",
+      "document chunking",
+      "retrieval ranking",
+      "prompt orchestration",
+      "Jenkins CI/CD",
     ],
-    linkedIn: "https://www.linkedin.com/company/prepify-ai/",
+    linkedIn: "https://www.linkedin.com/company/ibm/",
   },
   {
     title: "Debate Central",
     role: "Backend Lead",
-    type: "Co-op",
-    date: "Nov - Present",
-    description: "Architected a scalable FastAPI backend integrated with Supabase and PostgreSQL, implementing secure Row-Level Security (RLS) and real-time features for an AI-driven evaluation platform.",
+    type: "Startup",
+    date: "Dec 2025 - May 2026",
+    description: "Boosted authentication capacity 50x by integrating Clerk into the Supabase and FastAPI backend infrastructure. Secured platform data with a 4-table PostgreSQL schema enforcing strict Row-Level Security across 4 roles, and eliminated manual updates by building 25+ FastAPI endpoints for profiles and debates.",
     highlights: [
-      "FastAPI",
+      "Clerk",
       "Supabase",
+      "FastAPI",
       "PostgreSQL",
-      "Row-Level Security (RLS)",
-      "real-time features",
-      "AI-driven evaluation platform"
+      "Row-Level Security",
+      "25+ FastAPI endpoints",
     ],
     linkedIn: "https://www.linkedin.com/company/debate-central-inc/",
   },
+  {
+    title: "Prepify AI",
+    role: "Software Engineering Intern",
+    type: "Internship",
+    date: "Oct 2025 - Dec 2025",
+    description: "Developed adaptive practice modules using an n8n pipeline that generates quizzes from active dialogue, and built a state-driven learning interface spanning 40+ modules across 4 units that dynamically unlocks content based on completion.",
+    highlights: [
+      "n8n pipeline",
+      "adaptive practice modules",
+      "state-driven learning interface",
+      "40+ modules",
+    ],
+    linkedIn: "https://www.linkedin.com/company/prepify-ai/",
+  },
 ];
 
-export const LeadershipData = [
-  {
-    organization: "Association for Computing Machinery",
-    role: "Marketing Lead",
-    dates: "Aug 2025 - Present",
-    description: "Design digital assets and manage social media campaigns for a 2,000+ member community, boosting attendance by 50% and active participation among 700+ registered members through targeted marketing initiatives.",
+export interface LeadershipItem {
+  organization: string;
+  role: string;
+  dates: string;
+  description: string;
+  /** optional org logo/photo — falls back to no image if unset */
+  image?: StaticImageData;
+}
+
+export const LeadershipData: LeadershipItem[] = [
+  //not a company only design team stuff lol
+  // { 
+  //   title: "UF Association for Computing Machinery",
+  //   role: "Forward Deployed Software Engineer",
+  //   type: "Student Organization",
+  //   date: "Jan 2026 - Present",
+  //   description: "Scaled backend infrastructure to support 50k+ users with a centralized Supabase schema featuring RLS and multi-org isolation. Directed a team of 7 engineers across 3 client integrations to deliver reliable check-in and attendance workflows, and structured an 8-week roadmap of two-week sprints to accelerate feature delivery for partner organizations.",
+  //   highlights: [
+  //     "Supabase",
+  //     "RLS",
+  //     "multi-org isolation",
+  //     "50k+ users",
+  //     "8-week roadmap",
+  //   ],
+  // },
+  {organization: "UF Association for Computing Machinery",
+    role: "Design Team Director",
+    dates: "Jan 2026 - Present",
+    description: "Directed a team of 7 engineers across 3 client integrations to deliver reliable check-in and attendance workflows, and structured an 8-week roadmap of two-week sprints to accelerate feature delivery for partner organizations.",
+  },
+  {organization: "MLT - Management Leadership for Tomorrow",
+    role: "CP Fellow",
+    dates: "Nov 2026 - Present",
+    description: "Selected from a national pool to engage in an intensive 18-month software engineering and leadership development program.",
   },
   {
-    organization: "Association for Computing Machinery",
-    role: "Design Team Lead",
-    dates: "Nov 2025 - Present",
-    description: "Leading a team in the ongoing development of a multi-organization attendance management platform for UF ACM, coordinating frontend engineers while overseeing system design, role-based admin access, and customizable, secure check-in workflows.",
+    organization: "Breakthrough Tech — Cornell University",
+    role: "AI/ML Fellow",
+    dates: "Mar 2026 - Present",
+    description: "Building industry-sponsored AI/ML projects and mastering model deployment through intensive technical sprints.",
   },
   {
-    organization: "Management Leadership for Tomorrow",
-    role: "Career Prep Fellow",
-    dates: "Nov 2025 - Present",
-    description: "18-month professional development fellowship for high-achieving diverse talent.",
+    organization: "UF ColorStack",
+    role: "Secretary",
+    dates: "Mar 2026 - Present",
+    description: "Supporting chapter operations and communications for UF's ColorStack community, helping connect Black and Latinx students in tech with career and mentorship opportunities.",
   },
   {
-    organization: "National Society of Black Engineers",
-    role: "APEX Certified National Member",
-    dates: "Aug 2025 - Present",
-    description: "APEX Ceritifed Member (GPA > 3.5), Attended the Fall Regional Conference to network and build connections with fellows.",
-  },
-  {
-    organization: "ColorStack",
-    role: "National Board Member",
-    dates: "Dec 2024 - Present",
-    description: "National Member of ColorStack, have access to the National Board Member Slack, getting participation in networking events and career showcases.",
+    organization: "UF Association for Computing Machinery",
+    role: "Marketing Director",
+    dates: "Aug 2024 - Present",
+    description: "Leading marketing strategy and digital presence for UF ACM, driving awareness and engagement across the chapter's programs and events.",
   },
 ]
 
 export const infoList = [
-    { icon: assets.code_icon, title: 'Languages', description: 'Python, JavaScript, TypeScript, SQL, PostgreSQL, C++, Assembly' },
-    { icon: assets.edu_icon,title: 'Education', description: 'Bachelors in Computer Science, Minor in Electrical Engineering, AI Certificate' },
+    { icon: assets.code_icon, title: 'Languages', description: 'Python, C++, JavaScript, TypeScript, SQL, C, Java, HTML/CSS, VHDL, Assembly' },
+    { icon: assets.edu_icon,title: 'Education', description: 'B.S. Computer Science (3.9 GPA), Minor in Electrical Engineering, AI Certificate' },
     { icon: assets.project_icon, title: 'Projects', description: 'Focused primarily on Backend / System Design, but included Full-Stack work!' }
 ];
 
