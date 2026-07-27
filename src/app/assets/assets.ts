@@ -158,21 +158,6 @@ export interface LeadershipItem {
 }
 
 export const LeadershipData: LeadershipItem[] = [
-  //not a company only design team stuff lol
-  // { 
-  //   title: "UF Association for Computing Machinery",
-  //   role: "Forward Deployed Software Engineer",
-  //   type: "Student Organization",
-  //   date: "Jan 2026 - Present",
-  //   description: "Scaled backend infrastructure to support 50k+ users with a centralized Supabase schema featuring RLS and multi-org isolation. Directed a team of 7 engineers across 3 client integrations to deliver reliable check-in and attendance workflows, and structured an 8-week roadmap of two-week sprints to accelerate feature delivery for partner organizations.",
-  //   highlights: [
-  //     "Supabase",
-  //     "RLS",
-  //     "multi-org isolation",
-  //     "50k+ users",
-  //     "8-week roadmap",
-  //   ],
-  // },
   {organization: "UF Association for Computing Machinery",
     role: "Design Team Director",
     dates: "Jan 2026 - Present",
