@@ -8,7 +8,7 @@ import git from './git.png';
 import mongodb from './mongodb.png';
 import right_arrow_white from './right-arrow-white.png';
 import logo from './logo.png';
-import profile_img from './profile-img.jpeg';
+import profile_img from './profile-img.png';
 import download_icon from './download-icon.png';
 import header_bg_color from './header-bg-color.png';
 import arrow_icon from './arrow-icon.png';
