@@ -19,7 +19,9 @@ import web_icon from './web-icon.png';
 import right_arrow from './right-arrow.png';
 import send_icon from './send-icon.png';
 import tldr_image from './tldr.jpeg';
-import taskmate_image from './TaskMate.jpg';
+import taskmate_image from './taskmate-card.png';
+import cadence_image from './cadence.png';
+import synth_image from './synth.png';
 import user_image from './user-image.jpeg';
 import user_image_2 from './user-image-2.jpeg';
 import react_icon from './react.svg'
@@ -49,6 +51,8 @@ export const assets = {
     send_icon,
     tldr_image,
     taskmate_image,
+    cadence_image,
+    synth_image,
     user_image,
     user_image_2,
     next_icon
@@ -56,6 +60,24 @@ export const assets = {
 
 
 export const workData = [
+    {
+        title: 'Cadence',
+        description: 'Meta Quest 3S app that lets people who lost their speech talk again in their own cloned voice, with a Go WebSocket gateway pairing headset and phone and streaming audio to Whisper for low-latency replies.',
+        bgImage: assets.cadence_image,
+        bio: "",
+        stack: 'Go, TypeScript, WebXR, Python, FastAPI, WebSockets',
+        githubLink: "https://github.com/Alrwx/Cadence",
+        demoLink: "",
+    },
+    {
+        title: 'Real-Time Audio Synthesizer',
+        description: 'Hardware synth on an ATXmega128A1U that maps keyboard input to 12 notes across octaves, offloading wave generation to a 4-channel DMA controller that streams lookup tables to the DAC, with sine and exponential-decay modes held under 2% frequency variance.',
+        bgImage: assets.synth_image,
+        bio: "",
+        stack: 'C, AVR Assembly, DMA, DAC',
+        githubLink: "https://github.com/Alrwx/Audio-Synthesizer-",
+        demoLink: "",
+    },
     {
         title: 'TL;DR: Course Manager',
         description: 'AI syllabus parser (98% accuracy) that automates dashboards & .ics calendar exports — scaled to 200+ courses with a context-aware chatbot and review board.',
@@ -74,15 +96,6 @@ export const workData = [
         githubLink: "https://github.com/PaoloAJ/TaskMate",
         demoLink: "",
     },
-    {
-        title: 'MovieMatcher',
-        description: 'Movie Recommendations based on your favorites',
-        bio: "",
-        bgImage: assets.header_bg_color,
-        stack: 'Flask, C++, Python',
-        githubLink: "https://github.com/Alrwx/Project-3---Movie-Matcher",
-        demoLink: "https://www.youtube.com/watch?v=fMej5pbPSQ",
-    }
 ];
 
 export interface ExperienceItem {
@@ -218,7 +231,7 @@ export const LeadershipData: LeadershipItem[] = [
 export const infoList = [
     { icon: assets.code_icon, title: 'Languages', description: 'Python, C++, JavaScript, TypeScript, SQL, C, Java' },
     { icon: assets.edu_icon,title: 'Education', description: 'B.S. Computer Science (May 2028), Minor in Electrical Engineering, AI Certificate' },
-    { icon: assets.project_icon, title: 'Projects', description: 'Focused primarily on Backend / System Design, but included Full-Stack work!' }
+    { icon: assets.project_icon, title: 'Projects', description: 'Focused on infrastructure and AI infra, with some full-stack work too' }
 ];
 
 

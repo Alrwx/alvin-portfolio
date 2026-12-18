@@ -11,7 +11,8 @@ const ROLES = [
   'ex-fde intern @ IBM',
   'cs student @ UF',
   'sleep enjoyer',
-  'rock climber (in training)',
+  'one piece enjoyer',
+  'pool shark (allegedly)',
   "'professional' debugger",
   'guy whos trying his best',
 ]
@@ -136,8 +137,8 @@ const Header = () => {
               <pre className='text-muted whitespace-pre-wrap'>
 {`{
   `}<span className='text-sage'>&quot;role&quot;</span>{`: `}<span className='text-peach'>&quot;CS student @ UF&quot;</span>{`,
-  `}<span className='text-sage'>&quot;focus&quot;</span>{`: [`}<span className='text-peach'>&quot;backend&quot;</span>{`, `}<span className='text-peach'>&quot;databases&quot;</span>{`,
-            `}<span className='text-peach'>&quot;system_design&quot;</span>{`, `}<span className='text-peach'>&quot;ai/ml&quot;</span>{`],
+  `}<span className='text-sage'>&quot;focus&quot;</span>{`: [`}<span className='text-peach'>&quot;ai_infra&quot;</span>{`, `}<span className='text-peach'>&quot;infrastructure&quot;</span>{`,
+            `}<span className='text-peach'>&quot;ci/cd&quot;</span>{`, `}<span className='text-peach'>&quot;rag_pipelines&quot;</span>{`],
   `}<span className='text-sage'>&quot;coords&quot;</span>{`: [`}<span className='text-sage-bright'>Gainesville, FL</span>{`, `}<span className='text-sage-bright'>Manhattan, NY</span>{`],
   `}<span className='text-sage'>&quot;status&quot;</span>{`: `}<span className='text-peach'>&quot;trying my best&quot;</span>{`,
   `}<span className='text-sage'>&quot;sanity&quot;</span>{`: `}<span className='text-sage-bright'>&quot;{sanity !== null ? `${sanity}%` : '...'}&quot;</span>{`

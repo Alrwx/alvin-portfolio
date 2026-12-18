@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { FiCode, FiBookOpen, FiFolder } from 'react-icons/fi'
 import { assets } from '../assets/assets'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
@@ -15,24 +14,6 @@ const STACK_PHOTOS = [
 const TILTS = [3, -6, 8, -10]
 const SCALES = [1, 0.97, 0.94, 0.91]
 const OPACITIES = [1, 0.75, 0.55, 0.4]
-
-const CARDS = [
-  {
-    icon: FiCode,
-    title: 'languages',
-    description: 'Python, C++, JavaScript/TypeScript, SQL, C, Java, Go',
-  },
-  {
-    icon: FiBookOpen,
-    title: 'education',
-    description: 'B.S. Computer Science @ UF, EE minor, AI certificate · May 2028',
-  },
-  {
-    icon: FiFolder,
-    title: 'focus',
-    description: 'Backend & system design, plus growing AI/ML infrastructure work',
-  },
-]
 
 const About = () => {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -55,41 +36,26 @@ const About = () => {
             <p className='font-mono text-sm text-faint mb-6'>$ cat about.md</p>
             <div className='space-y-5 text-muted leading-relaxed max-w-2xl'>
               <p>
-                I&apos;m a Computer Science student at the{' '}
-                <span className='text-ink'>University of Florida</span> who enjoys turning
-                real-world problems into thoughtful software — shaped by a curiosity for{' '}
-                <span className='text-sage'>AI</span>,{' '}
-                <span className='text-sage'>design</span>, and how people actually
-                interact with technology.
+                I study computer science at the <span className='text-ink'>University of Florida</span>,
+                with a minor in electrical engineering and an AI certificate. I got into programming
+                because I liked building things people actually use, and that hasn&apos;t changed.
               </p>
               <p>
-                Most of my time goes into <span className='text-ink'>backends and databases</span>:
-                designing schemas, wiring up APIs, and figuring out why the query is slow.
-                I like the parts of software you don&apos;t see but definitely feel. Lately
-                that&apos;s expanded into <span className='text-sage'>AI/ML infrastructure</span> —
-                building hybrid RAG agents and self-healing pipelines at IBM, and next summer I&apos;m
-                heading to <span className='text-ink'>Datadog</span> as a software engineering intern.
+                Most of my work is on <span className='text-ink'>infrastructure</span>, and lately
+                that means <span className='text-sage'>AI infrastructure</span>. This past summer at
+                IBM I built RAG agents along with the retrieval, evaluation, and CI/CD pipelines that
+                run them on OpenShift and EKS. Next summer I&apos;ll be interning
+                at <span className='text-ink'>Datadog</span> in New York.
               </p>
               <p>
-                Outside of code I do calisthenics and recently got into{' '}
-                <span className='text-ink'>rock climbing</span> — which, like debugging, is
-                mostly about staying calm while stuck. I believe good conversations shape how
-                we build, so feel free to reach out with questions or ideas.
+                Outside of code I&apos;m into <span className='text-ink'>MMA</span>: I keep up
+                with the <span className='text-ink'>UFC</span> and like
+                <span className='text-ink'> Muay Thai</span>. I&apos;m also a big
+                <span className='text-ink'> One Piece</span> fan and like shooting
+                <span className='text-ink'> pool</span>. If you want to talk about fights, One Piece
+                theories, or something you&apos;re building, reach out.
               </p>
             </div>
-
-            {/* info cards */}
-            <ul className='grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-2xl'>
-              {CARDS.map(({ icon: Icon, title, description }, i) => (
-                <Reveal key={title} delay={i * 100}>
-                  <li className='group h-full rounded-xl border border-line bg-card p-5 hover:border-sage/60 hover:bg-card-hover hover:-translate-y-1 transition-all duration-300'>
-                    <Icon className='text-sage text-xl mb-3 group-hover:scale-110 transition-transform duration-300' />
-                    <h3 className='font-mono text-sm text-ink mb-2'>{title}</h3>
-                    <p className='text-sm text-muted leading-relaxed'>{description}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
           </Reveal>
 
           {/* right — stacked photos */}

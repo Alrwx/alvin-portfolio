@@ -18,12 +18,12 @@ const Projects = () => {
           blurb="things i made somehow"
         />
 
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
           {workData.map((project, i) => (
             <Reveal key={project.title} delay={i * 120}>
               <article className='group h-full flex flex-col rounded-xl border border-line bg-card overflow-hidden hover:border-sage/60 hover:-translate-y-1.5 transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,0,0,0.45)]'>
                 {/* thumbnail */}
-                <div className='relative h-44 overflow-hidden border-b border-line'>
+                <div className='relative h-56 overflow-hidden border-b border-line'>
                   <Image
                     src={project.bgImage}
                     alt={project.title}

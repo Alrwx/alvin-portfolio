@@ -102,7 +102,7 @@ const Terminal = () => {
       case 'whoami':
         return [
           'Alvin Cabe — CS @ University of Florida, EE minor.',
-          'Backend, databases, system design. Not afraid of being',
+          'Infrastructure, mostly AI infra. Not afraid of being',
           'lost — only of staying lost.',
         ]
       case 'about':
@@ -131,7 +131,7 @@ const Terminal = () => {
           'frameworks: React, Next.js, Node.js, Flask, Django, Tailwind, Jenkins, Cloudflare',
           'cloud/db  : AWS (S3, DynamoDB, EC2), Kubernetes (OpenShift, EKS), Supabase, Postgres, MongoDB, Docker',
           'ml        : NumPy, Pandas, Matplotlib, Seaborn, scikit-learn',
-          'other     : system design, calisthenics, belaying (new!)',
+          'other     : MMA, UFC, Muay Thai, One Piece, pool',
         ]
       case 'contact':
       case 'socials':

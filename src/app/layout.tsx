@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Alvin Cabe — Portfolio",
   description:
-    "Alvin Cabe — CS @ University of Florida. Backend, system design, and building tools that make people's lives easier.",
+    "Alvin Cabe — CS @ University of Florida. Infrastructure engineer focused on AI infra: RAG pipelines, Kubernetes, and CI/CD.",
 };
 
 export default function RootLayout({
