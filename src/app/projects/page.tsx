@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { FaGithub, FaYoutube } from 'react-icons/fa'
-import { FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiArrowLeft } from 'react-icons/fi'
 
 interface Project {
   title: string
@@ -79,16 +79,30 @@ const projects: Project[] = [
 
 const ProjectsPage = () => {
   return (
-    <main className='w-full min-h-screen px-6 sm:px-[10%] pt-28 pb-20'>
-      <div className='max-w-6xl mx-auto'>
+    <>
+    {/* sticky top bar — always a way back home */}
+    <nav className='fixed top-0 inset-x-0 z-40 bg-bg/85 backdrop-blur-md border-b border-line'>
+      <div className='flex items-center justify-between px-6 sm:px-[6%] py-4'>
+        <Link href='/' className='font-mono text-sm text-ink' aria-label='Go to home page'>
+          <span className='text-sage'>alvin</span>
+          <span className='text-faint'>@</span>
+          <span className='text-muted'>portfolio</span>
+          <span className='text-faint'>:~/projects$</span>
+          <span className='inline-block w-2 h-4 ml-1 bg-sage align-middle animate-blink' />
+        </Link>
         <Link
           href='/#projects'
-          className='font-mono text-sm text-muted hover:text-sage transition-colors'
+          className='group flex items-center gap-2 font-mono text-sm text-muted hover:text-sage border border-line hover:border-sage/60 rounded-lg px-4 py-2 transition-all duration-200'
         >
-          cd ../home
+          <FiArrowLeft className='group-hover:-translate-x-0.5 transition-transform duration-200' />
+          <span>cd ../home</span>
         </Link>
+      </div>
+    </nav>
 
-        <div className='mt-8 mb-14'>
+    <main className='w-full min-h-screen px-6 sm:px-[10%] pt-28 pb-20'>
+      <div className='max-w-6xl mx-auto'>
+        <div className='mt-4 mb-14'>
           <p className='font-mono text-sm text-sage mb-3 flex items-center gap-3'>
             <span>~/projects</span>
             <span className='text-faint'>◆</span>
@@ -154,8 +168,19 @@ const ProjectsPage = () => {
             </article>
           ))}
         </div>
+
+        <div className='flex justify-center mt-14'>
+          <Link
+            href='/#projects'
+            className='group flex items-center gap-2 font-mono text-sm text-muted hover:text-sage border border-line hover:border-sage/60 rounded-lg px-6 py-3 transition-all duration-300'
+          >
+            <FiArrowLeft className='group-hover:-translate-x-1 transition-transform duration-300' />
+            back to home
+          </Link>
+        </div>
       </div>
     </main>
+    </>
   )
 }
 
