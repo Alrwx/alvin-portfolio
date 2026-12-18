@@ -99,36 +99,68 @@ export interface ExperienceItem {
 
 export const ExperienceData: ExperienceItem[] = [
   {
+    title: "Datadog",
+    role: "Incoming Software Engineering Intern",
+    type: "Internship",
+    date: "Summer 2027",
+    description: "Joining Datadog in Manhattan, NY as a Software Engineering Intern for Summer 2027.",
+    highlights: ["Software Engineering Intern"],
+    linkedIn: "https://www.linkedin.com/company/datadog/",
+  },
+  {
     title: "IBM",
     role: "Forward Deployed Engineering Intern",
     type: "Internship",
-    date: "May 2026 - August 2026",
-    description: "Engineered a RAG system for Watson Assistant for Z so clients and Forward Deployed Engineers can naturally query complex Z mainframe infrastructure requirements. Architected and deployed a distributed pipeline on OpenShift integrating OpenSearch — document chunking, retrieval ranking, and prompt orchestration — to sharpen the precision of LLM-generated responses, and is building a self-hosted Jenkins CI/CD pipeline on AWS to speed up delivery for the wider engineering team.",
+    date: "May 2026 - Aug 2026",
+    description: "Built hybrid RAG agents using BM25, K-NN, Milvus, and OpenSearch for IBM Z support, reducing lookup time by 80%. Scored RAG over 30K+ docs with RAGAS LLM-as-a-judge, tuning retrieval via Bayesian optimization on OpenShift. Built an iterative Log Validator Agent that diagnoses and resolves pod failures with an 83% success rate, and automated a 12-stage RAG pipeline across 6 repositories and EKS with Jenkins, eliminating manual overhead.",
     highlights: [
-      "RAG system",
-      "Watson Assistant for Z",
+      "hybrid RAG agents",
+      "IBM Z",
+      "80%",
+      "30K+ docs",
+      "RAGAS",
+      "Bayesian optimization",
       "OpenShift",
-      "OpenSearch",
-      "document chunking",
-      "retrieval ranking",
-      "prompt orchestration",
-      "Jenkins CI/CD",
+      "Log Validator Agent",
+      "83%",
+      "12-stage RAG pipeline",
+      "Jenkins",
     ],
     linkedIn: "https://www.linkedin.com/company/ibm/",
   },
   {
+    title: "UF Association for Computing Machinery",
+    role: "Technical Lead",
+    type: "Student Org",
+    date: "Jan 2026 - Aug 2026",
+    description: "Owned and developed the entire backend, then led a team of 7 student developers to build and scale club-specific features. Optimized PostgreSQL query latency and RLS policies, maintaining sub-100ms API responses under peak event loads. Standardized developer workflows with Docker and Supabase CLI to safely isolate mock data from production, and architected developer audit logs, RBAC ownership transfer workflows, and dynamic CMS templates for custom branding.",
+    highlights: [
+      "entire backend",
+      "team of 7",
+      "PostgreSQL",
+      "sub-100ms",
+      "Docker",
+      "Supabase CLI",
+      "audit logs",
+      "RBAC",
+      "CMS templates",
+    ],
+    linkedIn: "https://www.linkedin.com/company/acm-uf/",
+  },
+  {
     title: "Debate Central",
-    role: "Backend Lead",
+    role: "Software Engineering Intern",
     type: "Startup",
     date: "Dec 2025 - May 2026",
-    description: "Boosted authentication capacity 50x by integrating Clerk into the Supabase and FastAPI backend infrastructure. Secured platform data with a 4-table PostgreSQL schema enforcing strict Row-Level Security across 4 roles, and eliminated manual updates by building 25+ FastAPI endpoints for profiles and debates.",
+    description: "Boosted auth capacity 50x by integrating Clerk JWT middleware into FastAPI, offloading session verification. Secured platform data by engineering Row-Level Security policies and RBAC across 4 roles (Debaters, Judges, Admins, Spectators), and built 25+ async FastAPI endpoints using Pydantic schemas to automate profile and debate scoring workflows.",
     highlights: [
-      "Clerk",
-      "Supabase",
+      "50x",
+      "Clerk JWT middleware",
       "FastAPI",
-      "PostgreSQL",
       "Row-Level Security",
-      "25+ FastAPI endpoints",
+      "RBAC",
+      "25+ async FastAPI endpoints",
+      "Pydantic",
     ],
     linkedIn: "https://www.linkedin.com/company/debate-central-inc/",
   },
@@ -158,14 +190,9 @@ export interface LeadershipItem {
 }
 
 export const LeadershipData: LeadershipItem[] = [
-  {organization: "UF Association for Computing Machinery",
-    role: "Design Team Director",
-    dates: "Jan 2026 - Present",
-    description: "Directed a team of 7 engineers across 3 client integrations to deliver reliable check-in and attendance workflows, and structured an 8-week roadmap of two-week sprints to accelerate feature delivery for partner organizations.",
-  },
   {organization: "MLT - Management Leadership for Tomorrow",
-    role: "CP Fellow",
-    dates: "Nov 2026 - Present",
+    role: "Software Engineering Track Fellow",
+    dates: "Nov 2025 - Present",
     description: "Selected from a national pool to engage in an intensive 18-month software engineering and leadership development program.",
   },
   {
@@ -189,8 +216,8 @@ export const LeadershipData: LeadershipItem[] = [
 ]
 
 export const infoList = [
-    { icon: assets.code_icon, title: 'Languages', description: 'Python, C++, JavaScript, TypeScript, SQL, C, Java, HTML/CSS, VHDL, Assembly' },
-    { icon: assets.edu_icon,title: 'Education', description: 'B.S. Computer Science (3.9 GPA), Minor in Electrical Engineering, AI Certificate' },
+    { icon: assets.code_icon, title: 'Languages', description: 'Python, C++, JavaScript, TypeScript, SQL, C, Java' },
+    { icon: assets.edu_icon,title: 'Education', description: 'B.S. Computer Science (May 2028), Minor in Electrical Engineering, AI Certificate' },
     { icon: assets.project_icon, title: 'Projects', description: 'Focused primarily on Backend / System Design, but included Full-Stack work!' }
 ];
 

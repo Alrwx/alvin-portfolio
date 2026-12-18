@@ -13,8 +13,22 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Cadence: Mixed Reality Speech Assistant',
+    description: 'Meta Quest 3S app that lets people who lost their speech talk again in their own cloned voice (Qwen3-TTS). A Go WebSocket gateway pairs each headset with a phone and drives a 6-state conversation machine, streaming 16 kHz audio to Whisper with speculative Gemma calls on 400 ms-debounced partials to cut latency',
+    technologies: ['Go', 'TypeScript', 'WebXR', 'Python', 'FastAPI', 'SQLite', 'WebSockets'],
+    githubLink: 'https://github.com/Alrwx/Cadence',
+    demoLink: '',
+  },
+  {
+    title: 'ClearPath',
+    description: 'Accessibility-first UF campus navigation for mobility-aid users and riders, designed from 8 student interviews. Built the Go routing service (A* over an in-memory campus graph with per-mode cost functions for wheelchairs, walking aids, and riders, routing around live barriers and broken elevators, plus an endpoint that flags when a new alert hits a route in progress) and the Supabase data layer: RLS policies, trust RPCs so no single user can keep an alert alive, storage policies, and campus graph validation',
+    technologies: ['Go', 'TypeScript', 'Expo', 'React Native', 'Supabase', 'PostGIS', 'Clerk'],
+    githubLink: 'https://github.com/PaoloAJ/ClearPath',
+    demoLink: '',
+  },
+  {
     title: 'TL;DR: Course Manager',
-    description: 'AI syllabus parser (98% accuracy across 20+ syllabi) that automates dashboards and .ics calendar exports, scaled to 200+ courses with caching and a context-aware review chatbot',
+    description: 'AI syllabus parser (98% accuracy across 40+ syllabi) that automates dashboards and .ics calendar exports, scaled to 200+ courses with caching that cut redundant API calls by 70%, plus a context-aware chatbot and review board',
     technologies: ['Next.js', 'React', 'Supabase', 'Python', 'TypeScript', 'GeminiAPI'],
     githubLink: 'https://github.com/PaoloAJ/SwampHacks-26',
     demoLink: 'https://devpost.com/software/tldr-y4v2ha',
@@ -32,6 +46,13 @@ const projects: Project[] = [
     technologies: ['Flask', 'React', 'C++'],
     githubLink: 'https://github.com/Alrwx/Project-3---Movie-Matcher',
     demoLink: 'https://www.youtube.com/watch?v=fMej5pbPSQ',
+  },
+  {
+    title: 'Real-Time Hardware Audio Synthesizer',
+    description: 'Real-time synthesizer on an ATXmega128A1U mapping USART keyboard input to 12 notes across octaves; a 4-channel DMA controller streams wave LUTs to the DAC off-CPU, with sine / exponential-decay modes held to sub-2% frequency variance',
+    technologies: ['C', 'AVR Assembly', 'DMA', 'DAC'],
+    githubLink: 'https://github.com/Alrwx/Audio-Synthesizer-',
+    demoLink: '',
   },
   {
     title: 'MineSweeper',

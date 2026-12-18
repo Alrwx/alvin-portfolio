@@ -20,12 +20,12 @@ const CARDS = [
   {
     icon: FiCode,
     title: 'languages',
-    description: 'Python, C++, JavaScript/TypeScript, SQL, Java, C, VHDL, Assembly',
+    description: 'Python, C++, JavaScript/TypeScript, SQL, C, Java, Go',
   },
   {
     icon: FiBookOpen,
     title: 'education',
-    description: 'B.S. Computer Science @ UF (3.9 GPA), EE minor, AI certificate',
+    description: 'B.S. Computer Science @ UF, EE minor, AI certificate · May 2028',
   },
   {
     icon: FiFolder,
@@ -67,7 +67,8 @@ const About = () => {
                 designing schemas, wiring up APIs, and figuring out why the query is slow.
                 I like the parts of software you don&apos;t see but definitely feel. Lately
                 that&apos;s expanded into <span className='text-sage'>AI/ML infrastructure</span> —
-                building RAG pipelines at IBM and deploying models as a Breakthrough Tech AI/ML Fellow.
+                building hybrid RAG agents and self-healing pipelines at IBM, and next summer I&apos;m
+                heading to <span className='text-ink'>Datadog</span> as a software engineering intern.
               </p>
               <p>
                 Outside of code I do calisthenics and recently got into{' '}

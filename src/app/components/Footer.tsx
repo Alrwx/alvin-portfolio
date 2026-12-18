@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { FiMail, FiCopy, FiCheck } from 'react-icons/fi'
 
-const EMAIL = 'alvinacabe@gmail.com'
+const EMAIL = 'acabe2606@gmail.com'
 
 const Footer = () => {
   const [copied, setCopied] = useState(false)

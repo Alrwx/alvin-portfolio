@@ -7,7 +7,8 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { FiDownload, FiArrowDown } from 'react-icons/fi'
 
 const ROLES = [
-  'forward deployed engineering intern @ IBM',
+  'incoming swe intern @ Datadog',
+  'ex-fde intern @ IBM',
   'cs student @ UF',
   'sleep enjoyer',
   'rock climber (in training)',
@@ -16,8 +17,8 @@ const ROLES = [
 ]
 
 const MARQUEE_ITEMS = [
-  'Python', 'TypeScript', 'PostgreSQL', 'FastAPI', 'Next.js', 'C++',
-  'Supabase', 'MongoDB', 'SQL', 'AWS', 'RAG',
+  'Python', 'TypeScript', 'Go', 'PostgreSQL', 'FastAPI', 'Next.js', 'C++',
+  'Supabase', 'Docker', 'Kubernetes', 'AWS', 'OpenSearch', 'RAG',
 ]
 
 /** Typewriter that cycles through ROLES. */
@@ -137,7 +138,7 @@ const Header = () => {
   `}<span className='text-sage'>&quot;role&quot;</span>{`: `}<span className='text-peach'>&quot;CS student @ UF&quot;</span>{`,
   `}<span className='text-sage'>&quot;focus&quot;</span>{`: [`}<span className='text-peach'>&quot;backend&quot;</span>{`, `}<span className='text-peach'>&quot;databases&quot;</span>{`,
             `}<span className='text-peach'>&quot;system_design&quot;</span>{`, `}<span className='text-peach'>&quot;ai/ml&quot;</span>{`],
-  `}<span className='text-sage'>&quot;coords&quot;</span>{`: [`}<span className='text-sage-bright'>Gainesville, FL</span>{`, `}<span className='text-sage-bright'>Durham, NC</span>{`],
+  `}<span className='text-sage'>&quot;coords&quot;</span>{`: [`}<span className='text-sage-bright'>Gainesville, FL</span>{`, `}<span className='text-sage-bright'>Manhattan, NY</span>{`],
   `}<span className='text-sage'>&quot;status&quot;</span>{`: `}<span className='text-peach'>&quot;trying my best&quot;</span>{`,
   `}<span className='text-sage'>&quot;sanity&quot;</span>{`: `}<span className='text-sage-bright'>&quot;{sanity !== null ? `${sanity}%` : '...'}&quot;</span>{`
 }`}

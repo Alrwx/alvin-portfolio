@@ -109,6 +109,8 @@ const Terminal = () => {
         return run('whoami')
       case 'projects':
         return [
+          'Cadence        → Quest 3S app that speaks in your own cloned voice (Go, WebXR, FastAPI)',
+          'ClearPath      → accessibility-first UF campus navigation (Go A* router, Supabase, Expo)',
           'TL;DR          → AI syllabus parser & course manager (Next.js, Supabase, Gemini)',
           'Taskmate       → social productivity app for students (Next.js, AWS, React)',
           'MovieMatcher   → movie recs from your favorites (Flask, C++)',
@@ -117,23 +119,24 @@ const Terminal = () => {
         ]
       case 'experience':
         return [
-          'IBM             FDE Intern      RAG for Watson Assistant for Z, OpenShift + OpenSearch',
-          'UF ACM          FDSE            Supabase @ 50k+ users, led team of 7',
-          'Debate Central  Backend Lead    FastAPI, Supabase, Postgres + RLS',
+          'Datadog         SWE Intern      incoming, Summer 2027 (Manhattan, NY)',
+          'IBM             FDE Intern      hybrid RAG agents for IBM Z, OpenShift + EKS + Jenkins',
+          'UF ACM          Tech Lead       owned the backend, led team of 7, sub-100ms Postgres',
+          'Debate Central  SWE Intern      FastAPI + Clerk JWT, Postgres RLS + RBAC',
           'Prepify AI      SWE Intern      adaptive learning, n8n pipelines',
         ]
       case 'skills':
         return [
-          'languages : Python, C++, JS/TS, SQL, C, Java, VHDL, Assembly',
-          'frameworks: React, Next.js, Node.js, Express, Flask, Tailwind',
-          'cloud/db  : AWS (Amplify, S3, DynamoDB), Supabase, Postgres, MongoDB, Docker',
+          'languages : Python, C++, JS/TS, SQL, C, Java',
+          'frameworks: React, Next.js, Node.js, Flask, Django, Tailwind, Jenkins, Cloudflare',
+          'cloud/db  : AWS (S3, DynamoDB, EC2), Kubernetes (OpenShift, EKS), Supabase, Postgres, MongoDB, Docker',
           'ml        : NumPy, Pandas, Matplotlib, Seaborn, scikit-learn',
           'other     : system design, calisthenics, belaying (new!)',
         ]
       case 'contact':
       case 'socials':
         return [
-          'email    : alvinacabe@gmail.com',
+          'email    : acabe2606@gmail.com',
           'github   : github.com/Alrwx',
           'linkedin : linkedin.com/in/alvin-cabe',
         ]

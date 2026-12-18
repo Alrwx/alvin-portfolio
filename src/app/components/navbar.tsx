@@ -79,7 +79,7 @@ const Navbar = () => {
         <div className='flex items-center gap-4'>
           {/* status pill */}
           <a
-            href='mailto:alvinacabe@gmail.com'
+            href='mailto:acabe2606@gmail.com'
             className='hidden sm:flex items-center gap-2 font-mono text-xs px-4 py-2 rounded-full border border-line text-muted hover:border-sage hover:text-sage transition-colors duration-200'
           >
             <span className='w-2 h-2 rounded-full bg-sage animate-pulse-dot' />
@@ -130,7 +130,7 @@ const Navbar = () => {
             ))}
             <li className='pt-4 border-t border-line'>
               <a
-                href='mailto:alvinacabe@gmail.com'
+                href='mailto:acabe2606@gmail.com'
                 className='font-mono text-lg text-sage'
                 onClick={() => setMenuOpen(false)}
               >
