@@ -203,6 +203,12 @@ export interface LeadershipItem {
 }
 
 export const LeadershipData: LeadershipItem[] = [
+  {
+    organization: "UF Association for Computing Machinery",
+    role: "Design Team Director",
+    dates: "Jan 2026 - Present",
+    description: "Promoted from Marketing Director to lead the design team. Directed a team of 7 engineers across 3 client integrations to deliver reliable check-in and attendance workflows, and structured an 8-week roadmap of two-week sprints to accelerate feature delivery for partner organizations.",
+  },
   {organization: "MLT - Management Leadership for Tomorrow",
     role: "Software Engineering Track Fellow",
     dates: "Nov 2025 - Present",
@@ -223,8 +229,8 @@ export const LeadershipData: LeadershipItem[] = [
   {
     organization: "UF Association for Computing Machinery",
     role: "Marketing Director",
-    dates: "Aug 2024 - Present",
-    description: "Leading marketing strategy and digital presence for UF ACM, driving awareness and engagement across the chapter's programs and events.",
+    dates: "Aug 2024 - Jan 2026",
+    description: "Led marketing strategy and digital presence for UF ACM, driving awareness and engagement across the chapter's programs and events before being promoted to Design Team Director.",
   },
 ]
 
